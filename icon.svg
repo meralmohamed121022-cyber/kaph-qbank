@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F3D73"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="capGrad" x1="34" y1="34" x2="94" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="64" y1="28" x2="96" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFAB40"/>
+      <stop offset="100%" stop-color="#F58A1F"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bgGrad)"/>
+  <g transform="rotate(-45 64 64)">
+    <rect x="38" y="22" width="52" height="84" rx="26" fill="url(#capGrad)"/>
+    <path d="M38 48C38 33.64 49.64 22 64 22C78.36 22 90 33.64 90 48V64H38V48Z" fill="url(#accentGrad)"/>
+  </g>
+  <rect x="57" y="48" width="14" height="32" rx="4" fill="#0F3D73" opacity="0.9"/>
+  <rect x="48" y="57" width="32" height="14" rx="4" fill="#0F3D73" opacity="0.9"/>
+</svg>

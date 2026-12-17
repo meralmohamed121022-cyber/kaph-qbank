@@ -2,14 +2,17 @@
 <html lang="ar" dir="rtl">
 
 <head>
+  <script src="./anti-debug.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <meta name="theme-color" content="#0F3D73" />
   <title>Pharmacy Learning Hub Pro</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png"
-    href="https://raw.githubusercontent.com/meralmohamed121022-cyber/Drug-Monograph/858ba78ce2719a0e7069fd4807b725e0002a17d8/6_20251129_184528_0005.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -17,25 +20,25 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <style>
     :root {
-      --bg-1: #06162b;
-      --bg-2: #0d2747;
-      --bg-3: #133763;
+      --bg-1: #eef5fc;
+      --bg-2: #f7fafd;
+      --bg-3: #e6f2f1;
       --surface: rgba(255, 255, 255, 0.96);
-      --surface-2: rgba(245, 249, 255, 0.92);
-      --surface-3: rgba(232, 240, 252, 0.9);
-      --border: rgba(13, 39, 71, 0.12);
+      --surface-2: rgba(245, 249, 255, 0.94);
+      --surface-3: rgba(232, 240, 252, 0.92);
+      --border: rgba(15, 61, 115, 0.12);
       --text: #0b1e35;
-      --muted: #64748b;
+      --muted: #52657d;
       --primary: #0f3d73;
-      --primary-2: #1d5fa8;
-      --primary-3: #2e7ad4;
+      --primary-2: #0d9488;
+      --primary-3: #1d5fa8;
       --orange: #f58a1f;
       --orange-2: #ffab40;
       --success: #0fa968;
       --danger: #e65252;
       --warning: #f59e0b;
-      --shadow: 0 18px 45px rgba(4, 19, 43, 0.18);
-      --shadow-soft: 0 10px 24px rgba(8, 25, 52, 0.1);
+      --shadow: 0 18px 45px rgba(15, 61, 115, 0.1);
+      --shadow-soft: 0 10px 24px rgba(15, 61, 115, 0.07);
       --radius: 24px;
       --radius-sm: 18px;
     }
@@ -73,12 +76,29 @@
     }
 
     body {
-      font-family: "Cairo", sans-serif;
+      font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif;
       min-height: 100vh;
       color: var(--text);
-      background: radial-gradient(circle at top right, rgba(245, 138, 31, .16), transparent 22%),
-        radial-gradient(circle at top left, rgba(78, 131, 214, .22), transparent 28%),
+      background: radial-gradient(circle at top right, rgba(13, 148, 136, .12), transparent 28%),
+        radial-gradient(circle at top left, rgba(245, 138, 31, .1), transparent 24%),
         linear-gradient(135deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+      overflow-x: hidden;
+    }
+    .question-text, .option-text, .history-cell, .card p {
+      unicode-bidi: plaintext;
+    }
+    .stat-value, .score-num, td, .timer-box {
+      font-variant-numeric: tabular-nums;
+    }
+    section, [id] {
+      scroll-margin-top: 84px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      #monoPreloader { display: none !important; }
     }
 
     button,
@@ -1399,6 +1419,26 @@
 </head>
 
 <body>
+  <div id="monoPreloader" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#eef5fc,#f7fafd,#e6f2f1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .45s ease;">
+    <svg width="72" height="72" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="preBg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0F3D73"/><stop offset="100%" stop-color="#0D9488"/>
+        </linearGradient>
+      </defs>
+      <rect width="128" height="128" rx="30" fill="url(#preBg)"/>
+      <g transform="rotate(-45 64 64)">
+        <rect x="38" y="22" width="52" height="84" rx="26" fill="#FFFFFF"/>
+        <path d="M38 48C38 33.64 49.64 22 64 22C78.36 22 90 33.64 90 48V64H38V48Z" fill="#F58A1F"/>
+      </g>
+      <rect x="57" y="48" width="14" height="32" rx="4" fill="#0F3D73"/>
+      <rect x="48" y="57" width="32" height="14" rx="4" fill="#0F3D73"/>
+    </svg>
+    <div style="font-weight:800;font-size:1.1rem;color:#0F3D73;letter-spacing:0.2px;">Pharmacy Learning Hub Pro</div>
+    <div style="width:160px;height:4px;background:rgba(15,61,115,0.12);border-radius:99px;overflow:hidden;">
+      <div id="monoPreloaderBar" style="width:35%;height:100%;background:linear-gradient(90deg,#0F3D73,#0D9488);border-radius:99px;"></div>
+    </div>
+  </div>
   <style>
     /* حاوية الهيدر الشخصي */
     #profile-header-bar {
@@ -2176,10 +2216,120 @@
             المحددين (History)</h3>
           <div id="adminHistoryContainer"></div>
         </div>
+
+        <!-- ==================== MONO SUPER ADMIN PANEL ==================== -->
+        <div id="monoSuperAdminPanel" class="hidden glass soft-card"
+          style="padding: 25px; border-radius: 16px; margin-top: 25px; border: 2px solid rgba(13, 148, 136, 0.28);">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 20px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <div>
+                <h3 style="margin:0; color:var(--primary);">لوحة الإدارة العليا — صلاحيات المشرف (mono)</h3>
+                <p style="margin:2px 0 0; font-size:0.85rem; color:var(--muted);">إضافة مشرفين جدد، عرض كلمات المرور، تعديلها، أو حذف الحسابات</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="loadMonoSuperAdminData()" style="padding:8px 16px; font-size:0.9rem;">تحديث القوائم</button>
+          </div>
+
+          <!-- إضافة مشرف جديد -->
+          <div style="background: var(--surface-2); padding: 18px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 22px;">
+            <h4 style="margin-bottom: 12px; color: var(--primary);">إضافة مشرف جديد</h4>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end;">
+              <div>
+                <label style="display:block; font-size:0.85rem; margin-bottom:6px; font-weight:700;">اسم المستخدم (Username)</label>
+                <input type="text" id="monoNewAdminUsername" class="form-control" placeholder="مثال: ahmed_admin" dir="auto">
+              </div>
+              <div>
+                <label style="display:block; font-size:0.85rem; margin-bottom:6px; font-weight:700;">الاسم الظاهر (Display Name)</label>
+                <input type="text" id="monoNewAdminDisplay" class="form-control" placeholder="مثال: Dr. Ahmed" dir="auto">
+              </div>
+              <div>
+                <label style="display:block; font-size:0.85rem; margin-bottom:6px; font-weight:700;">كلمة المرور</label>
+                <input type="text" id="monoNewAdminPassword" class="form-control" placeholder="أدخل كلمة المرور" dir="ltr">
+              </div>
+              <div>
+                <button type="button" id="monoAddAdminBtn" class="btn btn-primary" onclick="handleMonoAddAdmin()" style="width:100%;">إضافة المشرف</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- جدول المشرفين -->
+          <div style="margin-bottom: 26px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+              <h4 style="margin:0; color:var(--primary);">المشرفون المسجلون (<span id="monoAdminsCount">0</span>)</h4>
+              <input type="text" id="monoAdminSearch" class="form-control" placeholder="بحث في المشرفين..." oninput="renderMonoAdminsTable()" style="max-width:260px; padding:8px 12px;" dir="auto">
+            </div>
+            <div style="overflow-x:auto; border-radius:12px; border:1px solid var(--border);">
+              <table style="width:100%; border-collapse:collapse; font-size:0.92rem;">
+                <thead>
+                  <tr style="background:var(--surface-3); text-align:right;">
+                    <th style="padding:10px 12px;">اسم المستخدم</th>
+                    <th style="padding:10px 12px;">الاسم الظاهر</th>
+                    <th style="padding:10px 12px;">كلمة المرور</th>
+                    <th style="padding:10px 12px;">إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="monoAdminsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- جدول الصيادلة -->
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+              <h4 style="margin:0; color:var(--primary);">الصيادلة المسجلون (<span id="monoPharmacistsCount">0</span>)</h4>
+              <input type="text" id="monoPharmacistSearch" class="form-control" placeholder="بحث بالاسم أو الرقم الوظيفي..." oninput="renderMonoPharmacistsTable()" style="max-width:280px; padding:8px 12px;" dir="auto">
+            </div>
+            <div style="overflow-x:auto; border-radius:12px; border:1px solid var(--border);">
+              <table style="width:100%; border-collapse:collapse; font-size:0.92rem;">
+                <thead>
+                  <tr style="background:var(--surface-3); text-align:right;">
+                    <th style="padding:10px 12px;">الاسم</th>
+                    <th style="padding:10px 12px;">الرقم الوظيفي</th>
+                    <th style="padding:10px 12px;">كلمة المرور</th>
+                    <th style="padding:10px 12px;">إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="monoPharmacistsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </section>
 
     </div>
   </section>
+
+  <!-- Mono Custom Password Modal -->
+  <div id="monoPasswordModal" class="hidden" style="position:fixed;inset:0;z-index:10000;background:rgba(11,30,53,0.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;">
+    <div class="glass" style="width:100%;max-width:420px;padding:24px;border-radius:18px;">
+      <h3 style="margin-bottom:8px;color:var(--primary);">تغيير كلمة المرور</h3>
+      <p id="monoPassTargetLabel" style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;" dir="auto"></p>
+      <input type="text" id="monoNewPassInput" class="form-control" placeholder="أدخل كلمة المرور الجديدة" dir="ltr" style="margin-bottom:16px;">
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button type="button" class="btn btn-secondary" onclick="closeMonoModals()">إلغاء</button>
+        <button type="button" id="monoSavePassBtn" class="btn btn-primary" onclick="submitMonoPasswordChange()">حفظ كلمة المرور</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mono Custom Delete Confirmation Modal -->
+  <div id="monoConfirmModal" class="hidden" style="position:fixed;inset:0;z-index:10000;background:rgba(11,30,53,0.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;">
+    <div class="glass" style="width:100%;max-width:420px;padding:24px;border-radius:18px;text-align:center;">
+      <div style="width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:rgba(230,82,82,0.12);display:flex;align-items:center;justify-content:center;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e65252" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+      </div>
+      <h3 style="margin-bottom:8px;color:var(--danger);">تأكيد الحذف</h3>
+      <p id="monoConfirmLabel" style="color:var(--muted);font-size:0.95rem;margin-bottom:18px;" dir="auto"></p>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button type="button" class="btn btn-secondary" onclick="closeMonoModals()">إلغاء</button>
+        <button type="button" id="monoConfirmDeleteBtn" class="btn" style="background:var(--danger);color:#fff;" onclick="confirmMonoDelete()">نعم، حذف نهائياً</button>
+      </div>
+    </div>
+  </div>
 
   <div id="templateGuideModal" class="hidden"
     style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:9999; display:flex; align-items:center; justify-content:center; backdrop-filter: blur(5px);">
@@ -2461,7 +2611,12 @@
     }
     function sanitizeValue(v) { return encodeURIComponent(String(v).trim()); }
     async function supabaseRequest(url, options = {}) {
-      const res = await fetch(url, { ...options, headers: { ...headers, ...(options.headers || {}) } });
+      const extraHeaders = {};
+      if (typeof isMonoSuperAdmin === "function" && isMonoSuperAdmin()) {
+        extraHeaders["X-Super-Admin-User"] = currentUser.username;
+        extraHeaders["X-Super-Admin-Pass"] = currentUser.password;
+      }
+      const res = await fetch(url, { ...options, headers: { ...headers, ...extraHeaders, ...(options.headers || {}) } });
       if (!res.ok) throw new Error(await res.text() || "Supabase error");
       const text = await res.text();
       return text ? JSON.parse(text) : [];
@@ -2647,6 +2802,7 @@
       // التعديل السحري هنا: إضافة أو إزالة وضع الأدمن عشان نخفي زراير الطلاب
       if (name === "admin") {
         document.body.classList.add("admin-active");
+        if (typeof syncMonoSuperAdminPanel === "function") syncMonoSuperAdminPanel();
       } else {
         document.body.classList.remove("admin-active");
       }
@@ -4387,6 +4543,26 @@
         </style>
     </head>
     <body>
+  <div id="monoPreloader" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#eef5fc,#f7fafd,#e6f2f1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .45s ease;">
+    <svg width="72" height="72" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="preBg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0F3D73"/><stop offset="100%" stop-color="#0D9488"/>
+        </linearGradient>
+      </defs>
+      <rect width="128" height="128" rx="30" fill="url(#preBg)"/>
+      <g transform="rotate(-45 64 64)">
+        <rect x="38" y="22" width="52" height="84" rx="26" fill="#FFFFFF"/>
+        <path d="M38 48C38 33.64 49.64 22 64 22C78.36 22 90 33.64 90 48V64H38V48Z" fill="#F58A1F"/>
+      </g>
+      <rect x="57" y="48" width="14" height="32" rx="4" fill="#0F3D73"/>
+      <rect x="48" y="57" width="32" height="14" rx="4" fill="#0F3D73"/>
+    </svg>
+    <div style="font-weight:800;font-size:1.1rem;color:#0F3D73;letter-spacing:0.2px;">Pharmacy Learning Hub Pro</div>
+    <div style="width:160px;height:4px;background:rgba(15,61,115,0.12);border-radius:99px;overflow:hidden;">
+      <div id="monoPreloaderBar" style="width:35%;height:100%;background:linear-gradient(90deg,#0F3D73,#0D9488);border-radius:99px;"></div>
+    </div>
+  </div>
         <div class="header">
             <h2>📊 تقرير أداء الصيادلة - منصة KAPH</h2>
             <div class="subtitle">تقرير شامل لنتائج الاختبارات المخصصة وبنك الأسئلة</div>
@@ -4414,6 +4590,251 @@
       printWindow.document.close();
     }
     // =========================================================================
+    // Mono UX Enhancements: non-blocking toast alert override, preloader & RTL BiDi
+    (function () {
+      const nativeAlert = window.alert;
+      window.alert = function (msg) {
+        const text = String(msg || '');
+        if (typeof showToast === 'function') {
+          const isErr = /فشل|مشكلة|خطأ|غير متوفرة|لا يمكن|يجب|❌/.test(text);
+          const isWarn = /يرجى|تحديد|لا توجد|⚠️/.test(text);
+          const clean = text.replace(/[✅⚠️❌🎉]/g, '').trim();
+          showToast(clean, isErr ? 'error' : (isWarn ? 'warning' : 'success'));
+        } else {
+          nativeAlert(text);
+        }
+      };
+
+      function dismissPreloader() {
+        const pre = document.getElementById('monoPreloader');
+        if (!pre) return;
+        const bar = document.getElementById('monoPreloaderBar');
+        if (bar) bar.style.width = '100%';
+        setTimeout(() => {
+          pre.style.opacity = '0';
+          setTimeout(() => pre.remove(), 420);
+        }, 280);
+      }
+
+      if (document.readyState === 'complete') dismissPreloader();
+      else window.addEventListener('load', dismissPreloader);
+      setTimeout(dismissPreloader, 1400);
+    })();
+
+    // ==================== MONO SUPER ADMIN LOGIC ====================
+    let monoAdminsList = [];
+    let monoPharmacistsList = [];
+    let monoPendingPassTarget = null;
+    let monoPendingDeleteTarget = null;
+
+    function isMonoSuperAdmin() {
+      return Boolean(
+        isAdminSession &&
+        currentUser &&
+        String(currentUser.username || "").trim().toLowerCase() === "mono"
+      );
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function syncMonoSuperAdminPanel() {
+      const panel = document.getElementById("monoSuperAdminPanel");
+      if (!panel) return;
+      if (isMonoSuperAdmin()) {
+        panel.classList.remove("hidden");
+        loadMonoSuperAdminData();
+      } else {
+        panel.classList.add("hidden");
+      }
+    }
+
+    async function loadMonoSuperAdminData() {
+      if (!isMonoSuperAdmin()) return;
+      try {
+        const [admins, users] = await Promise.all([
+          supabaseRequest(`${SUPABASE_URL}/rest/v1/admin_users?select=*&order=id.asc`),
+          supabaseRequest(`${SUPABASE_URL}/rest/v1/users?select=*&order=id.desc`)
+        ]);
+        monoAdminsList = Array.isArray(admins) ? admins : [];
+        monoPharmacistsList = Array.isArray(users) ? users : [];
+        renderMonoAdminsTable();
+        renderMonoPharmacistsTable();
+      } catch (e) {
+        showToast("فشل تحميل قوائم الإدارة العليا: " + e.message, "error");
+      }
+    }
+
+    function renderMonoAdminsTable() {
+      const tbody = document.getElementById("monoAdminsTbody");
+      const countEl = document.getElementById("monoAdminsCount");
+      if (!tbody) return;
+      const q = (document.getElementById("monoAdminSearch")?.value || "").trim().toLowerCase();
+      const filtered = monoAdminsList.filter(a =>
+        !q ||
+        String(a.username || "").toLowerCase().includes(q) ||
+        String(a.display_name || "").toLowerCase().includes(q)
+      );
+      if (countEl) countEl.textContent = monoAdminsList.length;
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="padding:14px;text-align:center;color:var(--muted);">لا يوجد مشرفون مطابقون</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(a => {
+        const isMonoSelf = String(a.username || "").trim().toLowerCase() === "mono";
+        return `
+          <tr style="border-top:1px solid var(--border);">
+            <td style="padding:10px 12px;font-weight:700;" dir="auto">${escapeHtml(a.username)}</td>
+            <td style="padding:10px 12px;" dir="auto">${escapeHtml(a.display_name || "-")}</td>
+            <td style="padding:10px 12px;font-family:monospace;" dir="ltr">${escapeHtml(a.password)}</td>
+            <td style="padding:10px 12px;display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" style="padding:5px 10px;font-size:0.8rem;" onclick="openMonoPasswordModal('admin_users', '${escapeHtml(a.id)}', '${escapeHtml(a.username)}', '${escapeHtml(a.password)}')">تغيير الباسورد</button>
+              ${isMonoSelf ? `<span style="font-size:0.78rem;color:var(--primary-2);padding:5px 8px;font-weight:700;">الأدمن الرئيسي</span>` : `<button type="button" class="btn" style="background:var(--danger);color:#fff;padding:5px 10px;font-size:0.8rem;" onclick="openMonoDeleteModal('admin_users', '${escapeHtml(a.id)}', '${escapeHtml(a.username)}')">حذف</button>`}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderMonoPharmacistsTable() {
+      const tbody = document.getElementById("monoPharmacistsTbody");
+      const countEl = document.getElementById("monoPharmacistsCount");
+      if (!tbody) return;
+      const q = (document.getElementById("monoPharmacistSearch")?.value || "").trim().toLowerCase();
+      const filtered = monoPharmacistsList.filter(u =>
+        !q ||
+        String(u.name || "").toLowerCase().includes(q) ||
+        String(u.license_number || "").toLowerCase().includes(q)
+      );
+      if (countEl) countEl.textContent = monoPharmacistsList.length;
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="padding:14px;text-align:center;color:var(--muted);">لا يوجد صيادلة مطابقون</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(u => `
+        <tr style="border-top:1px solid var(--border);">
+          <td style="padding:10px 12px;font-weight:700;" dir="auto">${escapeHtml(u.name)}</td>
+          <td style="padding:10px 12px;" dir="ltr">${escapeHtml(u.license_number)}</td>
+          <td style="padding:10px 12px;font-family:monospace;" dir="ltr">${escapeHtml(u.password)}</td>
+          <td style="padding:10px 12px;display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" style="padding:5px 10px;font-size:0.8rem;" onclick="openMonoPasswordModal('users', '${escapeHtml(u.id)}', '${escapeHtml(u.name)} (${escapeHtml(u.license_number)})', '${escapeHtml(u.password)}')">تغيير الباسورد</button>
+            <button type="button" class="btn" style="background:var(--danger);color:#fff;padding:5px 10px;font-size:0.8rem;" onclick="openMonoDeleteModal('users', '${escapeHtml(u.id)}', '${escapeHtml(u.name)} (${escapeHtml(u.license_number)})')">حذف</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function handleMonoAddAdmin() {
+      if (!isMonoSuperAdmin()) return showToast("غير مصرح لك بهذا الإجراء.", "error");
+      const uEl = document.getElementById("monoNewAdminUsername");
+      const dEl = document.getElementById("monoNewAdminDisplay");
+      const pEl = document.getElementById("monoNewAdminPassword");
+      const btn = document.getElementById("monoAddAdminBtn");
+
+      const username = (uEl.value || "").trim();
+      const display_name = (dEl.value || "").trim() || `Dr. ${username}`;
+      const password = (pEl.value || "").trim();
+
+      if (!username || !password) {
+        return showToast("يرجى إدخال اسم المستخدم وكلمة المرور للمشرف الجديد.", "warning");
+      }
+
+      btn.disabled = true;
+      try {
+        await supabaseRequest(`${SUPABASE_URL}/rest/v1/admin_users`, {
+          method: "POST",
+          body: JSON.stringify([{ username, display_name, password }])
+        });
+        uEl.value = "";
+        dEl.value = "";
+        pEl.value = "";
+        showToast("تم إضافة المشرف الجديد بنجاح.", "success");
+        await loadMonoSuperAdminData();
+      } catch (e) {
+        showToast("فشل إضافة المشرف: " + e.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function openMonoPasswordModal(table, id, label, currentPass) {
+      monoPendingPassTarget = { table, id };
+      document.getElementById("monoPassTargetLabel").textContent = `الحساب: ${label} — كلمة المرور الحالية: ${currentPass}`;
+      document.getElementById("monoNewPassInput").value = currentPass;
+      document.getElementById("monoPasswordModal").classList.remove("hidden");
+    }
+
+    async function submitMonoPasswordChange() {
+      if (!monoPendingPassTarget || !isMonoSuperAdmin()) return;
+      const newPass = (document.getElementById("monoNewPassInput").value || "").trim();
+      if (!newPass) return showToast("يرجى إدخال كلمة المرور الجديدة.", "warning");
+
+      const btn = document.getElementById("monoSavePassBtn");
+      btn.disabled = true;
+      try {
+        const { table, id } = monoPendingPassTarget;
+        await supabaseRequest(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}`, {
+          method: "PATCH",
+          body: JSON.stringify({ password: newPass })
+        });
+        if (table === "admin_users" && String(currentUser.id) === String(id)) {
+          currentUser.password = newPass;
+          localStorage.setItem("kaph_auth", JSON.stringify({ type: "admin", data: currentUser }));
+        }
+        closeMonoModals();
+        showToast("تم تحديث كلمة المرور بنجاح.", "success");
+        await loadMonoSuperAdminData();
+      } catch (e) {
+        showToast("فشل تغيير كلمة المرور: " + e.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function openMonoDeleteModal(table, id, label) {
+      monoPendingDeleteTarget = { table, id };
+      document.getElementById("monoConfirmLabel").textContent = `هل أنت متأكد من حذف الحساب: ${label}؟ لا يمكن التراجع عن هذا الإجراء.`;
+      document.getElementById("monoConfirmModal").classList.remove("hidden");
+    }
+
+    async function confirmMonoDelete() {
+      if (!monoPendingDeleteTarget || !isMonoSuperAdmin()) return;
+      const btn = document.getElementById("monoConfirmDeleteBtn");
+      btn.disabled = true;
+      try {
+        const { table, id } = monoPendingDeleteTarget;
+        await supabaseRequest(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}`, {
+          method: "DELETE"
+        });
+        closeMonoModals();
+        showToast("تم حذف الحساب بنجاح.", "success");
+        await loadMonoSuperAdminData();
+        if (table === "users" && typeof loadAdminUsers === "function") {
+          loadAdminUsers();
+        }
+      } catch (e) {
+        showToast("فشل الحذف: " + e.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function closeMonoModals() {
+      monoPendingPassTarget = null;
+      monoPendingDeleteTarget = null;
+      document.getElementById("monoPasswordModal")?.classList.add("hidden");
+      document.getElementById("monoConfirmModal")?.classList.add("hidden");
+    }
   </script>
 </body>
 

@@ -1,0 +1,15 @@
+{
+  "name": "Pharmacy Learning Hub Pro",
+  "short_name": "Kaph QBank",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EEF5FC",
+  "theme_color": "#0F3D73",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
