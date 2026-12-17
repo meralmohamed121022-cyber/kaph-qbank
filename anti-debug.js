@@ -45,8 +45,12 @@
     document.body ? document.body.appendChild(overlay) : document.documentElement.appendChild(overlay);
   }
 
+  const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.maxTouchPoints > 1 && window.innerWidth < 1024);
+
   setInterval(function () {
-    const threshold = 170;
+    if (isMobile || !window.outerWidth || !window.outerHeight) return;
+    const threshold = 220;
     if (
       window.outerWidth - window.innerWidth > threshold ||
       window.outerHeight - window.innerHeight > threshold
